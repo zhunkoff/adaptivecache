@@ -1,0 +1,33 @@
+# macOS metadata.
+.DS_Store
+
+# Local agent guidance and scratch files.
+/AGENTS.local.md
+/.local/
+
+# Local editor state.
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local Go workspaces, build outputs, and test artifacts.
+/go.work
+/go.work.sum
+/bin/
+/dist/
+*.test
+*.coverprofile
+/coverage/
+/coverage.out
+/coverage.txt
+/coverage.html
+*.prof
+/trace.out
+
+# Local environment files. Keep sanitized examples trackable.
+.env
+.env.*
+!.env.example
+!.env.*.example

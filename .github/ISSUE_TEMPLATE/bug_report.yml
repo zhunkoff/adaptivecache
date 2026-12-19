@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible difference between expected and actual behavior.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide steps or a minimal Go example. Include relevant cache options and call timing or concurrency.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens instead? Include relevant error messages or test output.
+    validations:
+      required: true
+  - type: input
+    id: library_version
+    attributes:
+      label: adaptivecache version
+      description: Module version or commit SHA.
+    validations:
+      required: true
+  - type: input
+    id: go_version
+    attributes:
+      label: Go version
+      description: Output of go version.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system and architecture, if relevant.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include related issues or other information that may help investigate the bug.

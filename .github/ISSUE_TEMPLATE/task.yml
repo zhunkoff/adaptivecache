@@ -1,0 +1,35 @@
+name: Task or design decision
+description: Plan a feature, design decision, improvement, or documentation change.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Describe the problem and the expected outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Describe the affected components and expected behavior. Identify any decisions that are still proposals.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes and checks. For design tasks, list the contracts that need to be defined.
+      placeholder: "- [ ] Verifiable outcome"
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: Which decisions need to be made before implementation?
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and related issues
+      description: Include usage examples, related issues, decisions, dependencies, or constraints.
