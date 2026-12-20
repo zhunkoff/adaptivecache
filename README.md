@@ -47,13 +47,27 @@ version will be confirmed during implementation and compatibility testing.
 
 ## Development
 
-Run the following checks from the repository root with a current Go toolchain.
+The [Go CI workflow](.github/workflows/go-ci.yml) runs on pull requests and
+pushes to `main` using the latest stable Go release on Linux. It disables
+automatic toolchain switching and requires no external application services.
+The minimum supported Go version will be verified separately.
+
+Run the same checks from the repository root with a current stable Go toolchain
+and a C compiler for the race detector.
 
 ```sh
+export GOTOOLCHAIN=local
+go mod tidy -diff
+git ls-files -z -- '*.go' | xargs -0 gofmt -l --
+go build ./...
 go test ./...
 go test -race ./...
 go vet ./...
 ```
+
+The formatting check must produce no output. CI reports any tracked Go files
+that need formatting and fails the check. Module consistency is checked without
+modifying module files.
 
 ## License
 
