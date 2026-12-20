@@ -37,9 +37,10 @@ computations with variable demand.
 
 ## Project status
 
-The repository is in the design stage. The agreed public API, behavior, and
-implementation acceptance criteria are specified in [DESIGN.md](DESIGN.md).
-Implementation and compatibility testing are pending.
+The agreed public API, behavior, and implementation acceptance criteria are
+specified in [DESIGN.md](DESIGN.md). The configuration type, its validation
+method, and typed cache hooks are implemented. The cache wrappers and
+compatibility testing are pending.
 
 The module path is `github.com/zhunkoff/adaptivecache`. The initial Go version
 in `go.mod` is 1.18, the first version with generics. The minimum supported
