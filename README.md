@@ -11,8 +11,9 @@ computations, databases, and external services while allowing fresh reads when
 demand is low.
 
 The intended API wraps zero-argument functions returning either `T` or
-`(T, error)` and preserves their signatures. Each wrapper tracks its own call
-frequency and manages its cached value.
+`(T, error)`. Basic wrappers preserve the getter's signature, while resource
+wrappers return a value together with a function that completes its borrow.
+Each wrapper tracks its own call frequency and manages its cached value.
 
 ## Planned behavior
 
@@ -20,7 +21,14 @@ frequency and manages its cached value.
 - Enable caching when the configured activation threshold is reached.
 - Disable caching when the call frequency falls below a separate deactivation
   threshold.
-- Support configurable value expiration (TTL) and idle expiration.
+- Support configurable value expiration (TTL) and idle expiration with active
+  eviction.
+- Support optional callbacks for obtaining and releasing cache-owned values.
+- Support borrowing cached resources and releasing them after use.
+- Support explicit cache invalidation, closure, and context-aware waiting for
+  retired resources through optional control handles.
+- Support configurable fallback and retry delay after a cache-specific getter
+  fails.
 - Support concurrent callers and coordinate cache fills and refreshes.
 - Support permanent lazy caching through configuration.
 
@@ -29,9 +37,9 @@ computations with variable demand.
 
 ## Project status
 
-The repository is in the initial design stage. The exported API, frequency
-measurement, expiration rules, error behavior, and concurrency guarantees are
-still to be specified before implementation begins.
+The repository is in the design stage. The agreed public API, behavior, and
+implementation acceptance criteria are specified in [DESIGN.md](DESIGN.md).
+Implementation and compatibility testing are pending.
 
 The module path is `github.com/zhunkoff/adaptivecache`. The initial Go version
 in `go.mod` is 1.18, the first version with generics. The minimum supported
